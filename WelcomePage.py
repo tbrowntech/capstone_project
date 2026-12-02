@@ -1,9 +1,24 @@
 import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit
+from db import get_connection, create_schema
+from output_importer import OutputImporter, DuplicateOutputError 
+
+conn = get_connection()
+create_schema(conn)
+importer - OutputImporter(conn)
 
 welcomeMsg = "Welcome to the AI Agent Analyzer."
 promptMsg = "Please enter your prompt (max 200 characters)"
+
+try:
+    importer.import_output(task_id, model_name, version, date, run_number, code)
+except DuplicateOutputError:
+    ...   # ask "Replace it?", then call again with replace=True
+except ValueError as e:
+    ...   # show str(e): it lists every problem, so one message covers them all
+except sqlite3.OperationalError:
+    ...   # database unavailable: show an error and offer to retry
 
 def introMessage():
     message.setText(welcomeMsg)
