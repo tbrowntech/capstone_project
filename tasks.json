@@ -1,0 +1,28 @@
+[
+  {
+    "function_name": "calculate",
+    "prompt": "Write a Python function calculate(a, b, op) that returns the result of adding, subtracting, multiplying, or dividing two numbers, where op is \"+\", \"-\", \"*\", or \"/\". If b is 0 for division, or op is any other value, return exactly the string \"Error\".",
+    "tests": [
+      {"inputs": [2, 3, "+"], "expected_output": 5},
+      {"inputs": [10, 4, "-"], "expected_output": 6},
+      {"inputs": [3, 4, "*"], "expected_output": 12},
+      {"inputs": [8, 2, "/"], "expected_output": 4.0},
+      {"inputs": [-6, 3, "/"], "expected_output": -2.0},
+      {"inputs": [5, 0, "/"], "expected_output": "Error"},
+      {"inputs": [5, 2, "%"], "expected_output": "Error"}
+    ]
+  },
+  {
+    "function_name": "greet",
+    "prompt": "Write a Python function greet(name, hour) that returns \"Good morning, <name>\" for hours 0 to 11, \"Good afternoon, <name>\" for hours 12 to 17, and \"Good evening, <name>\" for hours 18 to 23. If name is an empty string, use \"friend\" in place of the name.",
+    "tests": [
+      {"inputs": ["Sam", 0], "expected_output": "Good morning, Sam"},
+      {"inputs": ["Sam", 11], "expected_output": "Good morning, Sam"},
+      {"inputs": ["Sam", 12], "expected_output": "Good afternoon, Sam"},
+      {"inputs": ["Sam", 17], "expected_output": "Good afternoon, Sam"},
+      {"inputs": ["Sam", 18], "expected_output": "Good evening, Sam"},
+      {"inputs": ["Sam", 23], "expected_output": "Good evening, Sam"},
+      {"inputs": ["", 9], "expected_output": "Good morning, friend"}
+    ]
+  }
+]

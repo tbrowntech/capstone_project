@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS pairwise_comparison (
     comparison_id INTEGER PRIMARY KEY,
     output_a_id   INTEGER NOT NULL REFERENCES model_output(output_id),
     output_b_id   INTEGER NOT NULL REFERENCES model_output(output_id),
-    comparison_type TEXT NOT NULL CHECK (comparison_type IN ('cross-model', 'in_model')),
+    comparison_type TEXT NOT NULL CHECK (comparison_type IN ('cross-model', 'within_model')),
     behavioral_disagreement REAL,
     structure_score REAL,
     dependency_overlap REAL,

@@ -2,13 +2,13 @@ import random
 import sqlite3
 from datetime import datetime
 
-LABELS = ["ChatGPT", "Claude", "Gemini"]
+LABELS = ["Model A", "Model B", "Model C"]
 
 class DuplicateOutputError(Exception):
     """Raised when an output with the same task_id, model_id, and run_number already exists."""
 
 class OutputImporter:
-    def __init__(self, db_path):
+    def __init__(self, conn):
         self.conn = conn
 
     def validate_input(self, task_id, model_name, displayed_version,
@@ -18,7 +18,7 @@ class OutputImporter:
         check that the code parses, because a syntax error is a real result"""
         errors = []
 
-        if not self.conn.execute("SELECT 1 FROM tasks WHERE task_id = ?", (task_id,)).fetchone():
+        if not self.conn.execute("SELECT 1 FROM task WHERE task_id = ?", (task_id,)).fetchone():
             errors.append("Select a valid task.")
 
         if not model_name or not str(model_name).strip():
