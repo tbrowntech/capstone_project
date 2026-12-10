@@ -1,4 +1,4 @@
-# pairwise comparison code herefrom dataclasses import dataclass
+from dataclasses import dataclass
 from typing import Optional
 
 CROSS_MODEL = "cross-model"

@@ -6,15 +6,15 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout, QFormLayout,
     QPushButton, QLabel, QLineEdit, QComboBox, QSpinBox, QPlainTextEdit,
-    QFileDialog, QMessageBox)
+    QFileDialog, QMessageBox, QTabWidget)
 
 from db import get_connection, create_schema
 from OutputImporter import OutputImporter, DuplicateOutputError
 from Task import load_tasks
+from ComparisonScreen import ComparisonScreen
 
 welcomeMsg = "Welcome to the AI Agent Analyzer."
 codeMsg = "Paste the generated code here"
-
 
 class ImportScreen(QWidget):
     def __init__(self, conn):
@@ -136,8 +136,8 @@ class ImportScreen(QWidget):
             answer = QMessageBox.question(
                 self, "Output already exists",
                 f"{model} run {run_number} already exists for this task.\n"
-                "Replace it? Comparisons that use it will be deleted and "
-                "must be run again.")
+                "Do you want to replace it?", 
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             if answer == QMessageBox.StandardButton.Yes:
                 self.import_output(replace=True)
             return
@@ -161,6 +161,19 @@ class ImportScreen(QWidget):
         self.suggest_run_number()
 
 
+def build_window(conn):
+    """Create the main window with an Import tab and a Compare tab."""
+    tabs = QTabWidget()
+    tabs.setWindowTitle("AI Agent Analyzer")
+    tabs.resize(700, 800)
+    comparison = ComparisonScreen(conn)
+    tabs.addTab(ImportScreen(conn), "Import")
+    tabs.addTab(comparison, "Compare")
+    tabs.currentChanged.connect(
+        lambda index: comparison.refresh() if index == 1 else None)
+    return tabs
+
+
 def main():
     app = QApplication(sys.argv)
     conn = get_connection()
@@ -170,7 +183,7 @@ def main():
     except FileNotFoundError:
         QMessageBox.warning(None, "Tasks missing",
                             "tasks.json was not found in the project folder.")
-    window = ImportScreen(conn)
+    window = build_window(conn)
     window.show()
     sys.exit(app.exec())
 

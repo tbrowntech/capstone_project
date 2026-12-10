@@ -3,7 +3,6 @@ import ast
 from dataclasses import dataclass
 from typing import Optional
 
-
 @dataclass
 class ModelOutput:
     output_id: int

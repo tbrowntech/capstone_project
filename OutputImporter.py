@@ -49,7 +49,7 @@ class OutputImporter:
         """Reuse lable given to this model, or pick unused at random."""
         row = self.conn.execute(
             """SELECT o.blind_label
-               FROM model_output o JOIN ai_model m jON o.model_id = m.model_id
+               FROM model_output o JOIN ai_model m ON o.model_id = m.model_id
                WHERE m.name = ? LIMIT 1""", (model_name,)).fetchone()
         if row:
             return row["blind_label"]
